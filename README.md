@@ -26,7 +26,7 @@ The health endpoint is a ziti service. Each watchdog has its own enrolled ziti i
 
 ### 1. Controller node — nginx health endpoint
 
-Add the following inside your `server { }` block (or `include` the provided snippet):
+Add the following inside your `server { }` block:
 
 ```nginx
 location /health {
@@ -36,7 +36,7 @@ location /health {
 }
 ```
 
-The example snippet is installed at `/usr/share/ziti-watchdog/nginx/ziti-watchdog-health.conf`.
+A reference copy is in [`contrib/nginx/ziti-watchdog-health.conf`](contrib/nginx/ziti-watchdog-health.conf). It is **not** included in the router packages since it only applies to the controller node.
 
 ### 2. Controller node — create the ziti service
 
