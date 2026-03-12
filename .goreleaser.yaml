@@ -44,10 +44,6 @@ nfpms:
         dst: /lib/systemd/system/ziti-watchdog.service
         file_info:
           mode: 0644
-      - src: contrib/nginx/ziti-watchdog-health.conf
-        dst: /usr/share/ziti-watchdog/nginx/ziti-watchdog-health.conf
-        file_info:
-          mode: 0644
       - dst: /etc/ziti-watchdog
         type: dir
         file_info:
