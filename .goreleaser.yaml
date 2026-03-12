@@ -1,0 +1,65 @@
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: ziti-watchdog
+    main: ./cmd/ziti-watchdog
+    binary: ziti-watchdog
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
+
+archives:
+  - id: ziti-watchdog
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format: tar.gz
+    files:
+      - contrib/**/*
+      - LICENSE
+      - README.md
+
+nfpms:
+  - id: ziti-watchdog-pkg
+    package_name: ziti-watchdog
+    vendor: kewegmey
+    homepage: https://github.com/kewegmey/ziti-watchdog
+    maintainer: kewegmey
+    description: Watchdog daemon that monitors OpenZiti controller health and restarts routers on failure.
+    license: MIT
+    formats:
+      - deb
+      - rpm
+    bindir: /usr/bin
+    contents:
+      - src: contrib/systemd/ziti-watchdog.service
+        dst: /lib/systemd/system/ziti-watchdog.service
+        file_info:
+          mode: 0644
+      - src: contrib/nginx/ziti-watchdog-health.conf
+        dst: /usr/share/ziti-watchdog/nginx/ziti-watchdog-health.conf
+        file_info:
+          mode: 0644
+      - dst: /etc/ziti-watchdog
+        type: dir
+        file_info:
+          mode: 0750
+    scripts:
+      postinstall: packaging/postinstall.sh
+      preremove: packaging/preremove.sh
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"

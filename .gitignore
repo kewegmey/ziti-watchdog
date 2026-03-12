@@ -1,0 +1,24 @@
+# Build output
+ziti-watchdog
+dist/
+
+# Go
+*.test
+*.out
+vendor/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / identity files
+*.json
+*.pem
+*.key
+*.crt

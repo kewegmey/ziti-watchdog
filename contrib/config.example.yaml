@@ -1,0 +1,34 @@
+# ziti-watchdog configuration
+# Default location: /etc/ziti-watchdog/config.yaml
+
+# Path to the enrolled OpenZiti identity JSON file for this watchdog instance.
+# Enroll a new identity with: ziti edge enroll --jwt /path/to/token.jwt --out /etc/ziti-watchdog/identity.json
+identity_file: /etc/ziti-watchdog/identity.json
+
+# Name of the OpenZiti service that fronts the nginx health endpoint on the controller node.
+service_name: ziti-watchdog-health
+
+# HTTP path to probe on the health service.
+health_path: /health
+
+# How often to send a probe.
+check_interval: 10s
+
+# Per-probe HTTP timeout.
+check_timeout: 5s
+
+# Number of consecutive probe failures required before triggering a restart.
+failure_threshold: 3
+
+# Minimum time to wait between consecutive restart attempts.
+cooldown: 60s
+
+# Maximum number of restart attempts before the watchdog gives up restarting.
+# Set to 0 for unlimited restarts.
+max_restarts: 5
+
+# Shell command executed to restart the local router.
+# Examples:
+#   systemctl restart ziti-router
+#   podman restart my-ziti-router-container
+restart_command: "systemctl restart ziti-router"
