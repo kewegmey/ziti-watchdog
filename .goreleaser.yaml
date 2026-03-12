@@ -34,7 +34,7 @@ nfpms:
     homepage: https://github.com/kewegmey/ziti-watchdog
     maintainer: kewegmey
     description: Watchdog daemon that monitors OpenZiti controller health and restarts routers on failure.
-    license: MIT
+    license: BSD-2-Clause
     formats:
       - deb
       - rpm

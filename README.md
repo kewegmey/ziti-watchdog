@@ -131,4 +131,4 @@ GoReleaser will build `.deb` and `.rpm` packages for `linux/amd64` and `linux/ar
 
 ## License
 
-MIT
+BSD 2-Clause — see [LICENSE](LICENSE).
